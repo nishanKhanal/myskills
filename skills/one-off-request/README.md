@@ -17,6 +17,10 @@ By default: `~/Documents/one-off-request/`. To use another folder, add this to y
 export ONE_OFF_REQUEST_DIR="$HOME/notes/one-off"
 ```
 
-The folder is created the first time the skill runs, with `INDEX.md`, `AGENTS.md` and
-a `CLAUDE.md` link to it. After that, any agent session started inside the folder
-treats every request as a one-off request automatically.
+Nothing is created at install time. The first time the skill runs, it creates the
+folder with `INDEX.md`, `AGENTS.md` and a `CLAUDE.md` link to it, and tells you where
+it is. If you change the folder later, the same happens in the new one. Existing
+files are never overwritten.
+
+Any agent session started inside the folder treats every request as a one-off
+request automatically, because of `AGENTS.md`/`CLAUDE.md`.

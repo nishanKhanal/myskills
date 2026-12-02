@@ -22,7 +22,8 @@ echo "${ONE_OFF_REQUEST_DIR:-$HOME/Documents/one-off-request}"
 `ONE_OFF_REQUEST_DIR` is set by the user if they want the notes somewhere other than
 the default. Use the absolute path this prints for every file below.
 
-If `ROOT` doesn't exist yet, or is missing any of these files, create the missing ones:
+If `ROOT` doesn't exist yet, or is missing any of these files, create the missing
+ones. Never overwrite a file that exists.
 
 1. `ROOT/INDEX.md` containing just `# One-off requests` and a blank line.
 2. `ROOT/AGENTS.md` with exactly this content:
@@ -41,10 +42,12 @@ If `ROOT` doesn't exist yet, or is missing any of these files, create the missin
      same instructions.
    ```
 
-3. `ROOT/CLAUDE.md` as a symlink to it: `cd "ROOT" && ln -sfn AGENTS.md CLAUDE.md`
+3. `ROOT/CLAUDE.md` as a symlink to it: `cd "ROOT" && ln -s AGENTS.md CLAUDE.md`
    (on systems without symlinks, a copy is fine).
 
-Mention in your reply that you set the folder up.
+If you created `ROOT` itself, tell the user in your reply where the notes folder is,
+and that they can choose another location by adding
+`export ONE_OFF_REQUEST_DIR="<path>"` to their `~/.zshrc` or `~/.bashrc`.
 
 Layout:
 
